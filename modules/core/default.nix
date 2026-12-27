@@ -40,8 +40,7 @@
     btop
     vim
     claude-code
-    # antigravity-cli  # unstable-only (not in nixos-26.05); re-add via an
-    #                   # unstable input or when 26.05 picks it up
+    antigravity-cli
     nodejs
     sops        # Edit encrypted secrets
     age         # Personal encryption key for sops
