@@ -71,5 +71,15 @@
           ];
         };
       };
+
+      # Standalone Home Manager for Fedora / non-NixOS Linux:
+      #   nix run home-manager -- switch -b backup --flake .#mig@fedora
+      homeConfigurations = {
+        "mig@fedora" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = { inherit sops-nix; };
+          modules = [ ./home/standalone.nix ];
+        };
+      };
     };
 }
