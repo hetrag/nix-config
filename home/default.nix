@@ -8,11 +8,20 @@
   programs.bash = {
     enable = true;
     initExtra = ''
-      # Prompt: NixOS green default, with "(.venv)" prefix when a virtualenv
-      # is active. direnv drops the PS1 change that `activate` makes (it only
-      # propagates exported vars), but VIRTUAL_ENV *is* exported — so read it
-      # here. Single-quoted PS1 => bash re-expands it at every prompt render.
-      PS1='\n''${VIRTUAL_ENV:+(''${VIRTUAL_ENV##*/}) }\[\033[1;32m\][\[\e]0;\u@\h: \w\a\]\u@\h:\w]\$\[\033[0m\] '
+      # Prompt: Fedora KDE default (non-bold green user@host and path, default
+      # color ':' and '$', no brackets) with a leading newline like NixOS and
+      # a "(.venv)" prefix when a virtualenv is active. Over SSH, user@host
+      # turns yellow while the path stays green. direnv drops the PS1 change
+      # that `activate` makes (it only propagates exported vars), but
+      # VIRTUAL_ENV *is* exported — so read it here. Single-quoted PS1 => bash
+      # re-expands it at every prompt render.
+      if [ -n "''${SSH_CONNECTION:-}" ]; then
+        _host_color=33 # yellow over SSH
+      else
+        _host_color=32 # green locally
+      fi
+      PS1='\n\[\e[0m\]''${VIRTUAL_ENV:+(''${VIRTUAL_ENV##*/}) }\[\e]0;\u@\h: \w\a\]\[\e['"$_host_color"'m\]\u@\h\[\e[0m\]:\[\e[32m\]\w\[\e[0m\]\$ '
+      unset _host_color
 
       # Auth token from sops (silently skipped until secrets are set up).
       # NixOS writes to /run/secrets; standalone Home Manager (Fedora) writes
