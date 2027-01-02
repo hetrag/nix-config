@@ -30,9 +30,7 @@
         enableregistration = false;
       };
       auth = {
-        # Keep local login enabled until OIDC is verified (and if CalDAV is
-        # used with local credentials); can be flipped to false afterward.
-        local.enabled = true;
+        local.enabled = false;
         openid = {
           enabled = true;
           providers.authentik = {
