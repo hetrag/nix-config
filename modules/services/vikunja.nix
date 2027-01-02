@@ -14,20 +14,23 @@
       user = "vikunja";
       database = "vikunja";
     };
+    settings.service = {
+      # Loopback-only: tailscale0 is a trusted interface (modules/core), so
+      # keep vikunja behind caddy like the other public web apps.
+      interface = lib.mkForce "127.0.0.1:3456";
+      # Public-facing via caddy — disable open signups (temporarily flip to
+      # true only if creating an initial local account without a DB restore).
+      enableregistration = false;
+    };
     environmentFiles = [ config.sops.templates."vikunja-env".path ];
   };
 
-  # vikunja runs as a DynamicUser, so it cannot own files. Give it read
-  # access to the secret through the media group (members: mig + services).
-  systemd.services.vikunja.serviceConfig.SupplementaryGroups = [ "media" ];
+  # Module already sets after = [ "postgresql.target" ]; add wants so
+  # starting vikunja pulls postgres up if it isn't running yet.
+  systemd.services.vikunja.wants = [ "postgresql.target" ];
 
   sops.secrets."vikunja/service_secret" = { };
-  sops.templates."vikunja-env" = {
-    owner = "root";
-    group = "media";
-    mode = "0440";
-    content = ''
-      VIKUNJA_SERVICE_SECRET=${config.sops.placeholder."vikunja/service_secret"}
-    '';
-  };
+  sops.templates."vikunja-env".content = ''
+    VIKUNJA_SERVICE_SECRET=${config.sops.placeholder."vikunja/service_secret"}
+  '';
 }

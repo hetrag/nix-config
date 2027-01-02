@@ -29,6 +29,7 @@
     ../../modules/services/litellm.nix
     ../../modules/services/radicale.nix
     ../../modules/services/dufs.nix
+    ../../modules/services/vikunja.nix
   ];
 
   # Bootloader (UEFI / systemd-boot default)

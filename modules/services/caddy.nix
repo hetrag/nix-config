@@ -24,6 +24,9 @@
       "dav.jgelectronics.dk".extraConfig = ''
         reverse_proxy 127.0.0.1:5232
       '';
+      "vikunja.jgelectronics.dk".extraConfig = ''
+        reverse_proxy 127.0.0.1:3456
+      '';
       # Goes live together with modules/services/authentik.nix
       "auth.jgelectronics.dk".extraConfig = ''
         reverse_proxy 127.0.0.1:9000

@@ -15,6 +15,8 @@ let
     "/mnt/raid/backups/postgresql"
     # 0700 immich:immich library — readable because the job runs as root
     "/mnt/raid/media/immich"
+    # Vikunja DynamicUser state dir (uploaded attachments under files/)
+    "/var/lib/private/vikunja"
   ];
 in {
   sops.secrets."restic/password" = { };
